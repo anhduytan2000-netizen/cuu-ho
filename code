@@ -1,0 +1,91 @@
+# Kiem tra quyen Administrator
+$admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $admin) {
+    Write-Host "Hay mo PowerShell bang quyen Administrator roi chay lai!" -ForegroundColor Red
+    return
+}
+
+$ErrorActionPreference = 'SilentlyContinue'
+$Host.UI.RawUI.WindowTitle = "Cong cu Cuu ho & Bao mat Windows"
+
+function Pause-Menu {
+    Write-Host "`nNhan phim bat ky de quay lai menu..." -ForegroundColor DarkGray
+    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+}
+
+# 1. Quet nhanh virus bang Microsoft Defender
+function Scan-QuickVirus {
+    Clear-Host
+    Write-Host "=== 1. QUET NHANH MA DOC (WINDOWS DEFENDER) ===" -ForegroundColor Cyan
+    Write-Host "Dang cap nhat du lieu virus moi nhat..." -ForegroundColor Yellow
+    Update-MpSignature
+    Write-Host "Dang tien hanh quet nhanh he thong..." -ForegroundColor Yellow
+    Start-MpScan -ScanType QuickScan
+    Write-Host "Hoan tat quet nhanh! Neu co moi de doa, Windows Security se tu dong xu ly." -ForegroundColor Green
+    Pause-Menu
+}
+
+# 2. Hien file bi virus lam an tren USB / The nho
+function Fix-HiddenUSB {
+    Clear-Host
+    Write-Host "=== 2. KHOI PHUC FILE BI VIRUS LAM AN TREN USB ===" -ForegroundColor Cyan
+    $drive = Read-Host "Nhap ky tu o dia USB (vi du: E hoac F)"
+    $drive = $drive.TrimEnd(':').ToUpper() + ":"
+    
+    if (Test-Path $drive) {
+        Write-Host "Dang xoa thuoc tinh an va file shortcut doc hai tren o $drive..." -ForegroundColor Yellow
+        attrib -s -h -r "$drive\*.*" /s /d
+        Remove-Item "$drive\*.lnk" -Force
+        Remove-Item "$drive\autorun.inf" -Force
+        Write-Host "Da khoi phuc toan bo file bi an tren o $drive!" -ForegroundColor Green
+    } else {
+        Write-Host "Khong tim thay o dia $drive!" -ForegroundColor Red
+    }
+    Pause-Menu
+}
+
+# 3. Kiem tra cac ung dung tu dong chay ngam khi khoi dong
+function Check-Startup {
+    Clear-Host
+    Write-Host "=== 3. KIEM TRA UNG DUNG CHAY NGAM KHI KHOI DONG ===" -ForegroundColor Cyan
+    Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location | Format-Table -AutoSize -Wrap
+    Write-Host "Luu y: Neu thay file la nam trong thu muc Temp hoac AppData, hay kiem tra ky!" -ForegroundColor Yellow
+    Pause-Menu
+}
+
+# 4. Khoi dong lai File Explorer (Sua loi do Taskbar / Win+E)
+function Restart-Explorer {
+    Clear-Host
+    Write-Host "=== 4. KHOI DONG LAI FILE EXPLORER ===" -ForegroundColor Cyan
+    Write-Host "Dang khoi dong lai giao dien Windows..." -ForegroundColor Yellow
+    Stop-Process -Name explorer -Force
+    Start-Sleep -Seconds 1
+    Start-Process explorer
+    Write-Host "Da khoi dong lai File Explorer thanh cong!" -ForegroundColor Green
+    Pause-Menu
+}
+
+# Vong lap Menu
+$running = $true
+while ($running) {
+    Clear-Host
+    Write-Host "==================================================" -ForegroundColor Cyan
+    Write-Host "       CONG CU CUU HO & SUA LOI KHAN CAP          " -ForegroundColor Yellow
+    Write-Host "==================================================" -ForegroundColor Cyan
+    Write-Host "  [1] Quet nhanh virus & ma doc (Windows Defender)"
+    Write-Host "  [2] Hien lai file bi virus lam an tren USB"
+    Write-Host "  [3] Soi cac ung dung la tu dong chay khi mo may"
+    Write-Host "  [4] Khoi dong lai File Explorer (Sua do Taskbar)"
+    Write-Host "  [0] Thoat"
+    Write-Host "==================================================" -ForegroundColor Cyan
+
+    $chon = Read-Host "Chon chuc nang (0-4)"
+    switch ($chon) {
+        "1" { Scan-QuickVirus }
+        "2" { Fix-HiddenUSB }
+        "3" { Check-Startup }
+        "4" { Restart-Explorer }
+        "0" { $running = $false }
+        default { Write-Host "Lua chon khong hop le!" -ForegroundColor Red; Start-Sleep -Seconds 1 }
+    }
+}
