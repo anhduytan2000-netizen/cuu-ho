@@ -6,8 +6,10 @@ Mở file code trong kho lưu trữ anhduytan2000-netizen/cuu-ho trên nhánh ma
 
 Chuyển đường dẫn giao diện web sang địa chỉ Raw:
 
-PowerShell
+---PowerShell
+------------------------------------------------------------------------
 https://raw.githubusercontent.com/anhduytan2000-netizen/cuu-ho/main/code
+------------------------------------------------------------------------
 Thực thi script qua irm | iex
 Mở Terminal (Admin) hoặc Windows PowerShell (Admin) (Win + X -> chọn quyền Admin, hoặc tìm powershell và nhấn Ctrl + Shift + Enter).
 
@@ -16,8 +18,11 @@ Kiểm tra thành công: Tiêu đề cửa sổ hiển thị Administrator và d
 Dán lệnh sau và nhấn Enter:
 
 ---PowerShell
+------------------------------------------------------------------------------
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+-----------------------------------------------------------------------------------
 irm "https://raw.githubusercontent.com/anhduytan2000-netizen/cuu-ho/main/code" | iex
+--------------------------------------------------------------------------------------
 Kiểm tra thành công: Script tải nội dung về RAM mà không báo lỗi 404 hay lỗi kết nối SSL, sau đó hiện menu lựa chọn chức năng.
 
 Chọn các mục cứu hộ/sửa lỗi theo số thứ tự rồi bấm 0 để thoát sạch khỏi vòng lặp menu.
