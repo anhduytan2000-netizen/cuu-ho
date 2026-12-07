@@ -32,3 +32,6 @@ Cẩn trọng khi chạy mã từ xa qua iex: Invoke-Expression thực thi trự
 Quyền Admin và khởi động lại sau reset mạng: Các lệnh như netsh winsock reset, netsh int ip reset, DISM, sfc /scannow và dọn thư mục hệ thống yêu cầu quyền Administrator. Sau khi reset tầng mạng, hãy khởi động lại máy để cấu hình áp dụng đầy đủ.
 
 Độ trễ cập nhật của link Raw và Read-Host: Sau khi sửa và commit code mới trên GitHub, nếu chạy lại irm | iex ngay mà vẫn thấy bản cũ, hãy chờ vài giây hoặc mở phiên PowerShell mới. Ngoài ra, script dùng Read-Host / ReadKey chỉ phù hợp chạy tương tác trực tiếp, không dùng cho tác vụ chạy nền tự động không có người nhập liệu.
+```
+Ko nên xoá trong ổ c
+```
